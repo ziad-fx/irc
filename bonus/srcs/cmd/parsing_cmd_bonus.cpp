@@ -178,27 +178,6 @@ void privmsg_pars(int c_fd, std::vector<channel*> &channels, std::vector<client*
     return ; 
 }
 
-
-void quit_pars(int c_fd, std::vector<channel*>&channels, std::vector<client*>&clients, std::string input)
-{
-    std::string reason = "";
-    size_t npos = input.find(':');
-    if (npos == std::string::npos)
-        reason = "";
-    else
-        reason = input.substr(npos + 1);
-
-    for (size_t i = 0; i < clients.size(); i++)
-    {
-        if (c_fd == clients[i]->getfd())
-        {
-            quit(channels, clients[i] ,clients, reason);
-            return ;
-        }
-    }
-}
-
-
 void kick_pars(std::string input, std::vector<channel*> &channels, std::vector<client*> &clients, int c_fd)
 {
     std::string reason = "";

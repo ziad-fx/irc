@@ -35,6 +35,12 @@ static void send_to_user(std::string message, std::vector<client*> &clients, cli
             AddToEventManager(cl->getfd(), msg, events);
             return;
         }
+        if (!foundclient->isregestred())
+        {
+            std::string msg = "451 " +cl->getnickname() + " :You have not registered\r\n";
+            AddToEventManager(cl->getfd(), msg, events);
+            return ;
+        }
         AddToEventManager(foundclient->getfd(), message, events);
 }
 

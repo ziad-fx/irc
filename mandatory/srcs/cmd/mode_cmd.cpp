@@ -97,7 +97,7 @@ void mode_pars(int c_fd, std::vector<channel*> &chs, std::vector<client *>&cls, 
                 modes += "l";
             if (!modes.empty())
                 modes = "+" + modes;
-            std::string response = "324 user " + first_arg + " " + modes + "\r\n";
+            std::string response = "324 " + cls[cl_idx]->getnickname() + " " + first_arg + " " + modes + "\r\n";
             AddToEventManager(c_fd, response, events);
             return;
         }

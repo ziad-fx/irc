@@ -75,7 +75,7 @@ static void send_to_user(std::string message, std::vector<client*> &clients, cli
             send_msg(cl->getfd(), msg);
             return;
         }
-        AddToEventManager(cl->getfd(), message, events);
+        AddToEventManager(foundclient->getfd(), message, events);
 }
 
 

@@ -1,4 +1,4 @@
-NAME = irc
+NAME = irc_bonus
 SRCS = srcs/main_bonus.cpp srcs/client_bonus.cpp srcs/channel_bonus.cpp \
 	   srcs/cmd/kick_cmd_bonus.cpp \
 	   srcs/cmd/mode_cmd_bonus.cpp \
@@ -19,7 +19,7 @@ OBJS = $(SRCS:.cpp=.o)
 
 CC = c++
 
-CFLAG = -Wall -Wextra -Werror  -Iincludes -std=c++98
+CFLAG = -Wall -Wextra -Werror  -Iincludes -std=c++98 
 
 all: $(NAME)
 
@@ -36,4 +36,3 @@ fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
-

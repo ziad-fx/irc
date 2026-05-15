@@ -2,6 +2,15 @@
 
 std::vector<event_manager*> events;
 
+bool Server::running = true;
+
+void Server::handle_sig(int sig)
+{
+    (void)sig;
+    std::cout<<"signal received\n";
+    Server::running = false;
+}
+
 Server::Server(): ServerFd(-1)
 {
     std::cout << "Server initialized" << std::endl;
@@ -9,6 +18,10 @@ Server::Server(): ServerFd(-1)
 
 Server::~Server()
 {
+    for(size_t i = 0; i < events.size(); i++)
+    {
+        delete events[i];
+    }
     for (size_t i = 0; i < channels.size(); i++)
     {
         delete channels[i];
@@ -77,7 +90,8 @@ int Server::run()
     server_pfd.revents = 0;
     fds.push_back(server_pfd);
 
-    while(1)
+    signal(SIGINT, Server::handle_sig);
+    while(Server::running)
     {
         size_t full_continue = 0;
         pollout_now = 0;
@@ -113,6 +127,7 @@ int Server::run()
             else
             {
                 send_msg(fds[fd_index].fd, events[0]->data);
+                delete events.front();
                 events.erase(events.begin());
                 fds[fd_index].events = POLLIN;
             }
@@ -156,6 +171,9 @@ int Server::run()
                         client *cl = getcleintbyhisfd(fds[i].fd, this->Clients);
                         if (cl)
                             quit(this->channels, cl, this->Clients, "connection closed");
+                        close(cl->getfd());
+                        delete cl;
+                        cl = NULL;
                         fds.erase(fds.begin() + i);
                         --i;
                     }
@@ -170,7 +188,6 @@ int Server::run()
                             continue;
                         }
                         cl->full_buffer.append(str);
-                        
                         while (true)
                         {
                             size_t pos = cl->full_buffer.find('\n');
@@ -240,10 +257,6 @@ void Server::ParseInput_RunCommands(int client_fd, std::string input)
     else if (command == "PRIVMSG")
     {
         privmsg_pars(client_fd, this->channels,  this->Clients, input);
-    }
-    else if (command == "QUIT")
-    {
-        quit_pars(client_fd, this->channels,  this->Clients, input);
     }
     else if (command == "MODE")
     {

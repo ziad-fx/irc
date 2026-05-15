@@ -42,13 +42,10 @@ void mode_pars(int c_fd, std::vector<channel*> &chs, std::vector<client *>&cls, 
 void kick_pars(std::string input, std::vector<channel*> &channels, std::vector<client*> &clients, int c_fd);
 void invite_pars(std::string input, int c_fd, std::vector<channel*> &channels, std::vector<client*> &clients);
 void topic_pars(int c_fd, std::string input, std::vector<channel*> &channels, std::vector<client*> &clients);
-void quit_pars(int c_fd, std::vector<channel*>&channels, std::vector<client*>&clients, std::string input);
-
 
 client* found_cl_with_thesame_nickname(std::string nick, std::vector<client*> &clients);
 client* getcleintbyhisfd(int fd, std::vector<client*>clients);
 void send_msg(int fd, std::string message);
 void delete_channel_if_its_empty(channel* chann, std::vector<channel*> &channels, size_t &i);
-void invite_list(std::vector<channel*>channels, client *cl);
 
 #endif

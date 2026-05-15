@@ -79,9 +79,5 @@ void quit(std::vector<channel*> &channels, client *cl, std::vector<client*> &cli
     }
     
     remove_client_from_server(clients , cl);
-    AddToEventManager(cl->getfd(), "closing connection\r\n", events);
-    close(cl->getfd());
-    delete cl;
-    cl = NULL;
     return ;
 }

@@ -22,6 +22,7 @@ void send_msg(int fd, std::string message)
         std::cout<<"error : failed to send message\n";
     }
 }
+
 void AddToEventManager(int fd, std::string message, std::vector<event_manager*>& events)
 {
      event_manager* node = new event_manager();

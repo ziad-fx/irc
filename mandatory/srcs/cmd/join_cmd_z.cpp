@@ -98,6 +98,7 @@ static void leave_all_channels(client* client, std::vector<channel*>&channels)
             {
                 delete channels[i];
                 channels.erase(channels.begin() + i);
+                i--;
             }
         }
     }

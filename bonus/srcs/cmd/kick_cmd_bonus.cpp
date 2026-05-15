@@ -19,7 +19,6 @@ static bool kick_validation(std::vector<channel*>&channels, client* kicker, std:
         AddToEventManager(kicker->getfd(), msg, events);
         return false;
     }
-
     for (size_t i = 0; i < channels.size(); i++)
     {
         if (channnelname == channels[i]->getname())
