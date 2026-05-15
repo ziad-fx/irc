@@ -78,12 +78,12 @@ int Server::initialize_server(int port, const std::string& password)
     }
 
 
-    // client *bot = new client(-1);
-    // bot->setnickname("bot");
-    // bot->setusername("bot");
-    // bot->setregestred(true);
-    // bot->setauth(true);
-    // Clients.push_back(bot);
+    client *bot = new client(-1);
+    bot->setnickname("bot");
+    bot->setusername("bot");
+    bot->setregestred(true);
+    bot->setauth(true);
+    Clients.push_back(bot);
 
     
     return (0);

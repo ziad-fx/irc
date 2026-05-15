@@ -25,6 +25,8 @@ void send_msg(int fd, std::string message)
 
 void AddToEventManager(int fd, std::string message, std::vector<event_manager*>& events)
 {
+    if (fd == -1)
+        return ;
      event_manager* node = new event_manager();
      node->fd = fd;
      node->data = message;
